@@ -1,54 +1,43 @@
 # GammaConv-Net
 
-[![Tests](https://github.com/shawny1b0609/gammaConv-net/actions/workflows/tests.yml/badge.svg)](https://github.com/shawny1b0609/gammaConv-net/actions/workflows/tests.yml)
+**Rainfall–runoff modeling across daily and hourly time scales**
 
-**Hydrological modeling with prior information and deep learning under small-sample conditions.**
+[Daily models](docs/daily.md) · [Hourly floods](docs/hourly.md) · [Data](data/README.md) · [Figure gallery](docs/figures/README.md) · [Reproduce](#reproduce-the-experiments) · [Tests](https://github.com/shawny1b0609/gammaConv-net/actions/workflows/tests.yml)
 
-GammaConv-Net combines learnable Gamma rainfall–runoff responses, rainfall features, and an LSTM representation of observed flow to predict flow one day ahead. Single-, dual-, and triple-kernel variants describe different response time scales.
+GammaConv-Net learns how rainfall reaches the outlet. A Gamma kernel describes the timing of runoff, while a neural network uses rainfall features and observed flow to forecast discharge. The two studies ask how much can be learned from short records and how a forecast changes as rainfall observations arrive.
 
-This repository provides the research models, training and inference tools, fitted examples, and an English [paper overview](docs/paper.md). The scientific description follows [Yang et al. (2026)](https://doi.org/10.14042/j.cnki.32.1309.2026.04.002).
+![Daily and hourly hydrographs, published results by training fraction and hourly test efficiency by lead](docs/figures/overview.png)
 
-**Data.** The supplied series are de-identified demonstration data and do not represent any particular basin. Dates and identifiers have been removed; rainfall and flow values, their order, and daily spacing are preserved. [Data documentation](data/README.md).
+*Two time scales, two experiments.* **a** Daily dual-kernel validation on anonymous series A. **b** Selected results from [Yang et al. (2026), Table 1](docs/figure_data/paper_metrics.csv). **c** Hourly forecasts around the largest test flood at Little Sugar Creek. **d** Nash–Sutcliffe efficiency (NSE) by lead for three-hour blocks, with 736 forecasts per lead. The two hydrographs center on the largest measured discharge in each evaluation period. [PDF](docs/figures/overview.pdf) · [SVG](docs/figures/overview.svg) · [Source tables](docs/figure_data/README.md).
 
-## Model structure
+## Research at two time scales
 
-![GammaConv-Net architecture: rainfall response, rainfall features, flow memory, and next-day prediction](docs/figures/architecture.png)
-
-*Architecture adapted from manuscript Figure 1. The released models use 30 observed days to predict the next day.*
-
-![Single-, dual-, and triple-kernel rainfall-response structures](docs/figures/kernel_variants.png)
-
-*Kernel structures adapted from manuscript Figure 2. Fast, intermediate, and slow denote learned response components.*
-
-| Variant | Response components | Implementation |
+| | [Daily rainfall–runoff modeling](docs/daily.md) | [Hourly flood forecasting](docs/hourly.md) |
 | --- | --- | --- |
-| Single | Aggregate | [Single-kernel model](physics_informed/simplified_physics_model.py) |
-| Dual | Fast and slow | [Dual-kernel model](physics_informed/dual_kernel_model.py) |
-| Triple | Fast, intermediate, and slow | [Triple-kernel model](physics_informed/improved_water_balanced_kernel.py) |
+| Question | How does training record length affect skill? | Can observed rainfall errors improve the next issue? |
+| History | 30 observed days | 30 observed hours |
+| Output | Next-day discharge | One hour ahead or a block of three hourly flows |
+| Response | Single, dual or triple Gamma kernels | Single kernel with sequential updates of α and β |
+| Evidence | [Paper](docs/paper.md) and [de-identified demonstrations](data/README.md) | [USGS observations and NOAA forecasts](data/hourly/SOURCES.md) |
+| Results | [Six training fractions](docs/figures/paper_performance.png) | [All 14 test floods](docs/figures/hourly_events.png) |
 
-[Implementation notes](docs/method.md) describe kernel discretization, rainfall allocation, and the training protocol.
+### Daily models
 
-## Paper results
+At the 5% training fraction, the published dual- and triple-kernel models achieved NSE **0.86**. The [daily study](docs/daily.md) separates the manuscript tables from the released training runs, with response curves, component allocation and validation hydrographs.
 
-![NSE, RMSE, and MAE for five models across six training fractions](docs/figures/paper_performance.png)
+![Daily single, dual and triple rainfall response pathways](docs/figures/kernel_variants.png)
 
-*Manuscript Table 1. At the 5% training fraction, the dual- and triple-kernel models achieve NSE 0.86; Xin'anjiang (XAJ) and MLP achieve 0.67 and 0.73.*
+### Hourly floods
 
-![Mean Gamma response times across training fractions](docs/figures/paper_response_times.png)
+The hourly extension uses archived weather forecasts and measures their errors against rain gauges. Each completed block supplies observations for the next forecast. The model keeps its trained weights and updates its rainfall input and routing parameters.
 
-*Manuscript Table 2. The continuous Gamma mean, α/β, summarizes each component's response time scale.*
+![Inputs, learned flow and rain pathways, the ensemble update and the 12 UTC discharge forecast on 8 August 2024](docs/figures/hourly_architecture.png)
 
-## Run the code
+At **+3 h**, joint updating raised NSE from **0.713 to 0.745** and reduced mean absolute peak timing error from **1.93 to 1.71 h**. Absolute percentage errors in the sampled peak magnitudes rose from **26.39% to 30.67%**. The [hourly study](docs/hourly.md) compares the rainfall and routing updates separately and shows how the result depends on lead time.
 
-Use Python 3.11 or 3.12 with the tested dependencies:
+## Reproduce the experiments
 
-```bash
-git clone https://github.com/shawny1b0609/gammaConv-net.git
-cd gammaConv-net
-python -m venv .venv
-```
-
-Activate with `source .venv/bin/activate` on Linux/macOS or `.venv\Scripts\Activate.ps1` in Windows PowerShell, then install:
+Use Python 3.11 or 3.12. From a checkout containing both studies, create a virtual environment with `python -m venv .venv` and activate it with `source .venv/bin/activate` on Linux/macOS or `.venv\Scripts\Activate.ps1` in Windows PowerShell. Run these commands from the repository root.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -56,59 +45,22 @@ python -m pip install -e . --no-deps
 python -m unittest discover -s tests -v
 ```
 
-Check training and prediction with a short CPU run:
+Both experiments run on CPU with the included data. The first command below is a short daily demonstration. The second runs the complete hourly study. The last redraws the figures from the archived tables without retraining.
 
 ```bash
-python -m gammaconv.train --model dual --fraction 0.05 --epochs 3 --hidden 16 --out runs/quick
-python -m gammaconv.predict --checkpoint runs/quick/model.pt --data data/series_a.csv --out runs/quick/rolling.csv
+python -m gammaconv daily --fractions 0.05 --epochs 3 --out runs/daily
+python -m gammaconv hourly --out runs/hourly
+python examples/make_figures.py --all
 ```
 
-Commands default to CPU. Use `--device cuda` with a compatible PyTorch installation. For notebook use, install `python -m pip install -e ".[notebook]"` and open [the walkthrough](examples/walkthrough.ipynb).
-
-Each run saves the selected checkpoint, predictions, training history, and a `run.json` record of the settings, data split, scaler, and metrics.
-
-## Example results
-
-The following figures use de-identified series A and the 150-epoch examples supplied with [release v0.1.0](https://github.com/shawny1b0609/gammaConv-net/releases/tag/v0.1.0). Checkpoints are selected by validation RMSE; reported scores describe validation performance. Settings and checks are recorded in [release validation](docs/validation.md).
-
-```bash
-python -m gammaconv.experiment --fractions 0.05 --epochs 150 --out runs/example
-```
-
-![Chronological split and contiguous training blocks on anonymous series A](docs/figures/sampling.png)
-
-*Sampling across six fractions. The 5% example uses 164 consecutive days, yielding 134 training windows. Block selection and scaling use the complete training prefix.*
-
-![Observed and predicted hydrographs for all three models, with a peak-event detail](docs/figures/validation_models.png)
-
-*Validation hydrographs and a 31-day view around the largest observed peak.*
-
-![Learned discrete Gamma kernels for the three example models](docs/figures/model_kernels.png)
-
-*Fitted daily response weights, including the lag-zero response.*
-
-![Dual- and triple-kernel allocation weights as rainfall conditions vary](docs/figures/model_allocation.png)
-
-*Component allocation as a function of the latest rainfall and its seven-day mean.*
-
-To use the fitted weights, extract the [checkpoint archive](https://github.com/shawny1b0609/gammaConv-net/releases/tag/v0.1.0) into the repository:
-
-```bash
-python -m gammaconv.predict --checkpoint checkpoints/dual/model.pt --data data/series_a.csv --out runs/loaded.csv
-```
-
-All eight figures have [PNG, SVG, and PDF versions](docs/figures/README.md), with [source tables](docs/figure_data/README.md). Regenerate them with:
-
-```bash
-python examples/make_readme_figures.py
-```
-
-For the full six-fraction preset, run `python -m gammaconv.experiment --out runs/full`. It fits all three variants at each fraction, for up to 2,500 epochs per fit. See the [experiment protocol](docs/method.md#training-and-evaluation).
+[Daily notebook](examples/walkthrough.ipynb) · [Daily checkpoints](https://github.com/shawny1b0609/gammaConv-net/releases/tag/v0.1.0) · [Hourly methods and replication](docs/hourly.md#reproduce-the-experiment) · [Data preparation](data/hourly/README.md#rebuild-from-the-providers)
 
 ## Citation and permissions
+
+The [original publication](docs/paper.md) covers the daily models. The hourly study is an extension of this repository. When using it, record the Git commit and credit the [observations, forecast archive and basin data](data/hourly/SOURCES.md). The named Archdale data carry a separate source notice under the scope provision of the repository license.
 
 Yang, Y., Zhang, J., Liu, J., and Jiang, K. (2026). *Hydrological modeling with priors information and deep learning under small-sample conditions*. Advances in Water Science, 37(4), 607–618. [doi:10.14042/j.cnki.32.1309.2026.04.002](https://doi.org/10.14042/j.cnki.32.1309.2026.04.002). In Chinese: 融合先验信息与深度学习的小样本水文建模.
 
 [Journal article](https://skxjz.nhri.cn/article/doi/10.14042/j.cnki.32.1309.2026.04.002) · [Institutional abstract](https://www.nhri.cn/xsjl/art/2026/art_01153cb27bf047df949ebc1c4c8aaa03.html) · [English bibliographic record](https://agris.fao.org/search/en/providers/122436/records/6a96d36d8a202ccda1b650c8) · [Access checks](docs/paper_access.md)
 
-Copyright © 2026 Yibo Yang. This source-available project uses the [Noncommercial Research License](LICENSE). Commercial use requires prior written permission. The paper and third-party dependencies retain their own rights and licenses. Citation metadata: [CITATION.cff](CITATION.cff).
+Copyright © 2026 Yibo Yang. This source-available project uses the [Noncommercial Research License](LICENSE). Commercial use requires prior written permission. The paper and third-party dependencies retain their own rights and licenses. See [CITATION.cff](CITATION.cff).

@@ -1,0 +1,5 @@
+horizon,metric,lower_error,ties,higher_error,mean_difference,q025,q975
+1,peak_error_pct,6,0,8,0.0256315677,-0.0370241413,0.0909896028
+1,time_error_h,0,14,0,0,0,0
+3,peak_error_pct,6,0,8,1.8798748,-1.62267297,6.04820747
+3,time_error_h,1,12,1,0,-0.214285714,0.214285714

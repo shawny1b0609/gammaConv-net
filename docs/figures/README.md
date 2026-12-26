@@ -1,5 +1,34 @@
 # Figures
 
+[Project overview](../../README.md) · [Source tables](../figure_data/README.md) · [Data attribution](../../data/hourly/SOURCES.md)
+
+From the repository root, `python examples/make_figures.py --all` redraws the overview and both studies from the archived data. PNG previews are rendered at 300 dpi. PDF files embed fonts and SVG files preserve editable text.
+
+## Across time scales
+
+![Daily and hourly study overview](overview.png)
+
+[PNG](overview.png) · [SVG](overview.svg) · [PDF](overview.pdf) · [Interpretation](../../README.md)
+
+## Hourly study
+
+| Figure | PNG | SVG | PDF |
+| --- | --- | --- | --- |
+| Model and ensemble update | [View](hourly_architecture.png) | [Vector](hourly_architecture.svg) | [Download](hourly_architecture.pdf) |
+| Gauge and forecast locations | [View](hourly_sites.png) | [Vector](hourly_sites.svg) | [Download](hourly_sites.pdf) |
+| Issue and observation sequence | [View](hourly_protocol.png) | [Vector](hourly_protocol.svg) | [Download](hourly_protocol.pdf) |
+| Hydrograph and final leads | [View](hourly_leads.png) | [Vector](hourly_leads.svg) | [Download](hourly_leads.pdf) |
+| All 14 floods | [View](hourly_events.png) | [Vector](hourly_events.svg) | [Download](hourly_events.pdf) |
+| Largest flood and routing changes | [View](hourly_event.png) | [Vector](hourly_event.svg) | [Download](hourly_event.pdf) |
+| Rainfall uncertainty and paired changes | [View](hourly_uncertainty.png) | [Vector](hourly_uncertainty.svg) | [Download](hourly_uncertainty.pdf) |
+| Ablation and persistence | [View](hourly_skill.png) | [Vector](hourly_skill.svg) | [Download](hourly_skill.pdf) |
+
+See the [hourly experiment](../hourly.md) for figure captions, data splits, event rules and the distinction between block and final-lead skill.
+
+The layouts draw on the [Nature guide to figure panels](https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/), [AGU guidance on accessible figures](https://www.agu.org/publications/authors/journals/text-graphics-requirements) and the event and lead comparisons in [Knowledge-Guided Machine Learning for Operational Flood Forecasting](https://doi.org/10.1029/2024WR039064). The hourly diagrams and charts were drawn from the Archdale inputs and model outputs.
+
+## Daily study
+
 English diagrams follow Figures 1–2 of the author's revised manuscript. Paper-result charts use its reported tables; example charts use the released data and fitted checkpoints. See the [source records](../figure_data/README.md).
 
 | Figure | PNG | SVG | PDF |
@@ -13,7 +42,7 @@ English diagrams follow Figures 1–2 of the author's revised manuscript. Paper-
 | Fitted daily kernels | [View](model_kernels.png) | [Vector](model_kernels.svg) | [Download](model_kernels.pdf) |
 | Rainfall allocation | [View](model_allocation.png) | [Vector](model_allocation.svg) | [Download](model_allocation.pdf) |
 
-From the repository root, regenerate all figures with:
+To regenerate just the daily study, run the following command.
 
 ```bash
 python examples/make_readme_figures.py

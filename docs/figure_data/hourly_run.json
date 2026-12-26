@@ -1,0 +1,112 @@
+{
+  "data": "archdale.csv",
+  "validation_issue": "2024-05-01T00:00Z",
+  "test_issue": "2024-07-01T00:00Z",
+  "hours": {
+    "training": 2160,
+    "validation": 1464,
+    "test": 2208
+  },
+  "epochs": 80,
+  "seed": 42,
+  "horizons": {
+    "1": {
+      "seed": 42,
+      "horizon": 1,
+      "history": 30,
+      "epochs_run": 40,
+      "selected_epoch": 10,
+      "training_windows": 2130,
+      "validation_blocks": 1464,
+      "validation_unused_hours": 0,
+      "peak_threshold_m3s": 4.608094692230225,
+      "alpha": 4.190649032592773,
+      "beta_per_hour": 1.4804952144622803,
+      "tau_hours": 2.8305726051330566,
+      "training": {
+        "rmse_m3s": 0.9300213821395534,
+        "mae_m3s": 0.1975864524013,
+        "nse": 0.922647700686168,
+        "events": 10,
+        "peak_mape_pct": 6.562038731575012,
+        "peak_time_mae_h": 0.8
+      },
+      "validation": {
+        "rmse_m3s": 3.2263226176546165,
+        "mae_m3s": 0.5949344970285892,
+        "nse": 0.8559047084205003,
+        "events": 7,
+        "peak_mape_pct": 10.283144099371773,
+        "peak_time_mae_h": 0.5714285714285714
+      },
+      "scales": {
+        "q": 4.608094692230225,
+        "p": 11.239500045776367
+      },
+      "rain_errors": {
+        "limit": 11.2395,
+        "persistence": 0.48643264402676517,
+        "covariance": [
+          [
+            2.6860777961094895
+          ]
+        ]
+      }
+    },
+    "3": {
+      "seed": 42,
+      "horizon": 3,
+      "history": 30,
+      "epochs_run": 36,
+      "selected_epoch": 6,
+      "training_windows": 2128,
+      "validation_blocks": 488,
+      "validation_unused_hours": 0,
+      "peak_threshold_m3s": 4.608094692230225,
+      "alpha": 3.900141477584839,
+      "beta_per_hour": 1.2533454895019531,
+      "tau_hours": 3.1117849349975586,
+      "training": {
+        "rmse_m3s": 0.9436743513119182,
+        "mae_m3s": 0.28741172087584305,
+        "nse": 0.9203599244837444,
+        "events": 10,
+        "peak_mape_pct": 9.729239368438721,
+        "peak_time_mae_h": 0.8
+      },
+      "validation": {
+        "rmse_m3s": 4.46049746925787,
+        "mae_m3s": 0.9066726157105849,
+        "nse": 0.724576622736187,
+        "events": 7,
+        "peak_mape_pct": 23.05311189379011,
+        "peak_time_mae_h": 3.4285714285714284
+      },
+      "scales": {
+        "q": 4.608094692230225,
+        "p": 11.239500045776367
+      },
+      "rain_errors": {
+        "limit": 11.2395,
+        "persistence": 0.48643264402676517,
+        "covariance": [
+          [
+            5.1221370453282224,
+            0.3076026915768843,
+            0.41682443740299485
+          ],
+          [
+            0.3076026915768843,
+            0.3117200525624548,
+            0.1900512496368659
+          ],
+          [
+            0.41682443740299485,
+            0.1900512496368659,
+            2.6258767560680907
+          ]
+        ]
+      }
+    }
+  }
+}

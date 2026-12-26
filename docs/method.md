@@ -1,4 +1,6 @@
-# Implementation notes
+# Daily model implementation
+
+For the 30-hour history, event loss and sequential rainfall assimilation, see the [hourly flood study](hourly.md).
 
 The scientific overview in [paper.md](paper.md) follows the manuscript. This page describes the executable research code, including details needed to interpret its outputs.
 

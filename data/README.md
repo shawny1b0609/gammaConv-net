@@ -1,4 +1,15 @@
-# De-identified demonstration data
+# GammaConv-Net data
+
+[Project overview](../README.md) · [Daily study](../docs/daily.md) · [Hourly study](../docs/hourly.md)
+
+| Collection | Coverage | Inputs | Provenance |
+| --- | --- | --- | --- |
+| Daily A and B | 4,018 and 2,557 days | Observed rain and flow | De-identified demonstration series |
+| [Hourly Archdale](hourly/archdale.csv) | 5,832 hours in 2024 | Observations and 3,672 matched HRRR forecasts | [USGS, NOAA and University of Utah](hourly/SOURCES.md) |
+
+The [hourly data guide](hourly/README.md) covers station identifiers, UTC hour ends, forecast availability and quality checks. Its [source notice](hourly/SOURCES.md) applies to the named public record. The description below applies to the two daily files.
+
+## De-identified daily demonstration data
 
 These files are supplied to demonstrate the model and its training workflow. They do not represent any particular basin, station, or calendar period.
 

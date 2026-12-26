@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the paper when using GammaConv-Net in research."
+message: "Please cite the original paper for GammaConv-Net. For hourly experiments, also report the software commit and cite the public sources listed in data/hourly/SOURCES.md."
 type: software
 title: "GammaConv-Net"
 version: 0.1.0
