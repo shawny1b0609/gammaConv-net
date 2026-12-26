@@ -53,6 +53,14 @@ plt.rcParams.update({
 
 def save(fig, name):
     OUT.mkdir(parents=True, exist_ok=True)
+    # Render a narrow copy for the README. Keep all publication exports intact.
+    preview = OUT / "preview"
+    preview.mkdir(exist_ok=True)
+    fig.savefig(
+        preview / f"{name}.png",
+        dpi=1600 / fig.get_figwidth(),
+        pil_kwargs={"optimize": True},
+    )
     fig.savefig(OUT / f"{name}.png", dpi=300)
     fig.savefig(OUT / f"{name}.pdf", metadata={"CreationDate": None, "ModDate": None})
     svg = OUT / f"{name}.svg"
