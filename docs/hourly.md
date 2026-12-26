@@ -6,7 +6,7 @@
 
 **Does rainfall feedback improve a three-hour forecast?** At Little Sugar Creek, updating rainfall and routing reduced discharge RMSE at +3 h from **8.71 to 8.21 m³/s**. Peak timing improved by 0.21 h on average, while errors in sampled peak magnitudes increased by 4.28 percentage points. The distinction matters for flood warnings. This study extends the daily GammaConv-Net model to hourly forecasting.
 
-![Measured flows and forecasts over the full quarter, with a separate comparison at the last lead](figures/hourly_leads.png)
+[![Measured flows and forecasts over the full quarter, with a separate comparison at the last lead](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_leads.png)](figures/hourly_leads.png)
 
 *Figure 1. July–September 2024. The continuous forecast combines the three leads from each issue. The lower panels isolate forecasts issued three hours before their target.*
 
@@ -25,7 +25,7 @@ Times are UTC interval ends. The first validation issue is 1 May at 00:00 and th
 <details>
 <summary>Gauge network and forecast grid</summary>
 
-![Archdale stream gauge, four rain gauges, grid cells and the NLDI outline](figures/hourly_sites.png)
+[![Archdale stream gauge, four rain gauges, grid cells and the NLDI outline](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_sites.png)](figures/hourly_sites.png)
 
 *The NLDI outline includes the local catchment containing the stream gauge. The four gauges and forecast cells each receive equal weight when complete.*
 
@@ -33,13 +33,13 @@ Times are UTC interval ends. The first validation issue is 1 May at 00:00 and th
 
 ## From measurement to forecast
 
-![Flow and rainfall inputs, model pathways and the rainfall-driven ensemble update at 12 UTC on 8 August](figures/hourly_architecture.png)
+[![Flow and rainfall inputs, model pathways and the rainfall-driven ensemble update at 12 UTC on 8 August](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_architecture.png)](figures/hourly_architecture.png)
 
 *Figure 2. A worked issue at 12:00 UTC. Panel d compares the measured rainfall ending at 10, 11 and 12 UTC with rainfall supplied at 09:00. The resulting kernel feeds panel b. The curve in panel c shows the three values issued at noon.*
 
 The [hourly network](../gammaconv/hourly/model.py) uses one Gamma response. An LSTM and recent flow changes describe the rising or receding limb. Rainfall features and routed rainfall contribute to a residual prediction relative to the latest observed flow. Each issue produces all leads together. The readout can use the complete rainfall forecast available at issue time. The routing calculation uses only rainfall through each respective target.
 
-![How the 30-hour window advances as a completed forecast block is replaced by observations](figures/hourly_protocol.png)
+[![How the 30-hour window advances as a completed forecast block is replaced by observations](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_protocol.png)](figures/hourly_protocol.png)
 
 *Figure 3. The one-hour model advances by one hour. The three-hour model advances by three hours. In each case, the next history contains 30 observed rain–flow pairs. No observation from inside a block changes an already issued forecast.*
 
@@ -95,7 +95,7 @@ The rainfall blend accounts for most of the gain in NSE. Updating α and β alon
 
 ### Every test flood
 
-![Fourteen event hydrographs aligned to observed peak time and a comparison of their maxima](figures/hourly_events.png)
+[![Fourteen event hydrographs aligned to observed peak time and a comparison of their maxima](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_events.png)](figures/hourly_events.png)
 
 *Figure 4. Joint forecasts for all 14 events in chronological order. The time above each panel is the first observed maximum. Hollow circles in a–n mark +3 h targets. Panel o compares maxima of the complete hourly series on logarithmic axes. [Vector version](figures/hourly_events.pdf) · [Event records](figure_data/hourly_events.csv).*
 
@@ -103,13 +103,13 @@ The [event rule](../gammaconv/hourly/metrics.py) uses observed rainfall of at le
 
 **Peak magnitude and discharge at peak time answer different questions.** In the combined +1, +2 and +3 h series, joint updating changed NSE from 0.8251 to 0.8391. At the actual peak hours, percentage error averaged 39.95% for the fixed model and 36.50% for the joint model. Comparing each curve's own maximum instead gives 14.80% and 16.68%, respectively. Mean absolute timing error stayed at 0.93 h. In seven joint forecasts the issue producing the event maximum occurred at or after the observed peak.
 
-![Observed and forecast rainfall, predicted flow and the two Gamma parameters during the largest flood](figures/hourly_event.png)
+[![Observed and forecast rainfall, predicted flow and the two Gamma parameters during the largest flood](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_event.png)](figures/hourly_event.png)
 
 *Figure 5. Event E09 on 8 August. At noon the joint forecast for 15:00 was 123.55 m³/s, against 189.75 observed. The fixed forecast was 112.93 m³/s. The joint maximum of 186.88 m³/s at 16:00 came from the next issue, after the 15:00 measurement.*
 
 ### Rainfall uncertainty and robustness
 
-![Distribution of hourly rainfall errors, cumulative depth and all paired changes in peak error](figures/hourly_uncertainty.png)
+[![Distribution of hourly rainfall errors, cumulative depth and all paired changes in peak error](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_uncertainty.png)](figures/hourly_uncertainty.png)
 
 *Figure 6. Across the three-hour replay, the blend reduced hourly rain RMSE from 1.704 to 1.313 mm. Total depth remained low at 430.8 mm, compared with 428.0 mm from HRRR and 554.2 mm measured. The right panel shows joint minus fixed absolute peak error for the combined hourly series.*
 
@@ -118,7 +118,7 @@ The [rainfall statistics](figure_data/hourly_rain_errors.csv) include wet-hour e
 <details>
 <summary>All control runs and training choices</summary>
 
-![Flow efficiency and peak errors across persistence and five treatments](figures/hourly_skill.png)
+[![Flow efficiency and peak errors across persistence and five treatments](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_skill.png)](figures/hourly_skill.png)
 
 *Figure 7. All leads combined. The five network treatments share weights within each horizon. Only the forcing and the routing offsets vary.*
 

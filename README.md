@@ -2,11 +2,11 @@
 
 **Rainfall–runoff modeling from daily records to hourly flood forecasts**
 
-[Hourly forecasts](#hourly-floods) · [All 14 floods](#individual-floods) · [Daily models](#daily-models) · [Paper results](#paper-results) · [Reproduce](#reproduce-the-experiments) · [Figure files](docs/figures/README.md)
+[Hourly forecasts](#hourly-floods) · [All 14 floods](#individual-floods) · [Daily models](#daily-models) · [Paper results](#paper-results) · [Reproduce](#reproduce-the-experiments) · [Figure files](docs/figures/README.md) · [Download ZIP](https://github.com/shawny1b0609/gammaConv-net/archive/refs/heads/main.zip)
 
 GammaConv-Net learns how a catchment responds to rainfall. A Gamma kernel distributes the response over time, while a neural network combines rainfall features with the recent discharge history. The [published study](https://doi.org/10.14042/j.cnki.32.1309.2026.04.002) asks how well the model works with short daily records. The [hourly extension](docs/hourly.md) asks how new rainfall observations change the next flood forecast.
 
-![Rainfall and discharge around the largest measured daily and hourly peaks, alongside model efficiency by sample size and forecast lead](docs/figures/overview.png)
+[![Rainfall and discharge around the largest measured daily and hourly peaks, alongside model efficiency by sample size and forecast lead](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/overview.png)](docs/figures/overview.png)
 
 **Figure 1 · Two time scales.** The left panels center on the highest observed discharge in each evaluation period. Panel **a** uses the released daily example and **b** uses the paper's Table 1. Panel **c** shows the August flood at Little Sugar Creek. Panel **d** evaluates each lead of the three-hour model on 736 targets. [Vector figure](docs/figures/overview.pdf) · [Source data](docs/figure_data/README.md)
 
@@ -26,11 +26,11 @@ The [daily](docs/daily.md) and [hourly](docs/hourly.md) studies have separate tr
 
 **Little Sugar Creek at Archdale Drive, Charlotte, North Carolina.** The [USGS outlet gauge 02146507](https://waterdata.usgs.gov/monitoring-location/USGS-02146507/) drains approximately 110.3 km². Four rain gauges provide measured rainfall. For each gauge we use the nearest cell in the [NOAA High-Resolution Rapid Refresh archive](https://registry.opendata.aws/noaa-hrrr-pds/).
 
-![USGS catchment outline, outlet, rain gauges and nearest HRRR forecast cells](docs/figures/hourly_sites.png)
+[![USGS catchment outline, outlet, rain gauges and nearest HRRR forecast cells](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_sites.png)](docs/figures/hourly_sites.png)
 
 **Figure 2 · Observation network.** Lines pair each rain gauge with its forecast cell. The [USGS outline](data/hourly/SOURCES.md) includes the full local catchment containing the outlet. Equal-weight means approximate catchment rainfall. [Coordinates](docs/figure_data/hourly_sites.csv) · [PDF](docs/figures/hourly_sites.pdf)
 
-![Mirrored measured and archived forecast rainfall above a continuous hydrograph with training, validation and test boundaries](docs/figures/hourly_record.png)
+[![Mirrored measured and archived forecast rainfall above a continuous hydrograph with training, validation and test boundaries](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_record.png)](docs/figures/hourly_record.png)
 
 **Figure 3 · All 5,832 hours.** Measured rain extends above the center line and forecast rain below it, on the same depth scale. Gray shading marks training without forecast inputs. The largest measured test flow was more than three times the training maximum. [Hourly data](data/hourly/archdale.csv) · [PDF](docs/figures/hourly_record.pdf)
 
@@ -46,11 +46,11 @@ The [data guide](data/hourly/README.md) documents ten hours with partial flow sa
 
 At each issue, the model reads **30 observed rain–flow pairs**. The flow encoder follows the recent rise or recession. Rainfall features and a single Gamma kernel describe the input and its delayed response. The network predicts one hourly flow or three hourly flows together.
 
-![Worked forecast at 12 UTC on 8 August showing the flow encoder, rainfall pathway, Gamma routing and ensemble update](docs/figures/hourly_architecture.png)
+[![Worked forecast at 12 UTC on 8 August showing the flow encoder, rainfall pathway, Gamma routing and ensemble update](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_architecture.png)](docs/figures/hourly_architecture.png)
 
 **Figure 4 · A forecast issued at noon.** Observations ending at 10, 11 and 12 UTC are compared with the rainfall forecast issued at 09 UTC. Panel **d** shows how the completed block informs the kernel in **b**. The three forecasts in **c** cover 13–15 UTC. [Network](gammaconv/hourly/model.py) · [Filter](gammaconv/hourly/assimilation.py) · [PDF](docs/figures/hourly_architecture.pdf)
 
-![Successive three-hour forecasts retain 27 observed hours and replace the completed three hours with measurements](docs/figures/hourly_protocol.png)
+[![Successive three-hour forecasts retain 27 observed hours and replace the completed three hours with measurements](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_protocol.png)](docs/figures/hourly_protocol.png)
 
 **Figure 5 · What the model knows at issue time.** The one-hour run advances hourly. The three-hour run advances by three hours. New observations enter the next 30-hour history. Each issued forecast remains unchanged. [Replay code](gammaconv/hourly/experiment.py) · [PDF](docs/figures/hourly_protocol.pdf)
 
@@ -59,17 +59,17 @@ The two updates have different roles.
 - **Rainfall input.** A blend combines the latest gauge depth and the capped weather forecast. The gauge weight follows the training rainfall autocorrelation, decreasing from 0.486 at +1 h to 0.115 at +3 h.
 - **Routing response.** A 64-member ensemble square-root filter updates the log offsets of Gamma shape α and rate β. It compares routed measured and forecast rainfall from the last completed block. The 488 validation blocks supply the three-lead error covariance. Discharge is part of the observed history.
 
-![Time series of the Gamma mean response, the 106 updated pairs of alpha and beta, and their shortest and longest response kernels](docs/figures/hourly_routing.png)
+[![Time series of the Gamma mean response, the 106 updated pairs of alpha and beta, and their shortest and longest response kernels](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_routing.png)](docs/figures/hourly_routing.png)
 
 **Figure 6 · How the kernel changes.** The filter assimilated rainfall at **106 of 736 issues**. The trained mean response time α/β was 3.11 h. The two highlighted updates span 2.18–4.05 h. Panel **c** shows the first 12 of 30 normalized lag weights. These are effective routing parameters inferred through a rainfall proxy. [Equations and update rule](docs/hourly.md#two-updates-with-different-roles) · [PDF](docs/figures/hourly_routing.pdf)
 
 ### Forecast accuracy by lead
 
-![Quarter-long observed and forecast discharge with a close view of the plus-three-hour targets during the August flood](docs/figures/hourly_leads.png)
+[![Quarter-long observed and forecast discharge with a close view of the plus-three-hour targets during the August flood](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_leads.png)](docs/figures/hourly_leads.png)
 
 **Figure 7 · The full test period.** Combining the +1, +2 and +3 h forecasts from each issue produces a continuous series of 2,208 values. Taking the final value of each issue gives 736 forecasts made exactly three hours earlier. [Predictions](docs/figure_data/hourly_predictions.csv) · [PDF](docs/figures/hourly_leads.pdf)
 
-![Forecast versus observed discharge for each of the three leads, with fixed model above and joint update below](docs/figures/hourly_accuracy.png)
+[![Forecast versus observed discharge for each of the three leads, with fixed model above and joint update below](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_accuracy.png)](docs/figures/hourly_accuracy.png)
 
 **Figure 8 · Where the gain occurs.** Each panel contains 736 pairs. Both axes use square-root spacing with labels in m³/s. The dashed line indicates perfect agreement. Nash–Sutcliffe efficiency (NSE) and root mean square error (RMSE) use the original flows. [Plot code](examples/make_hourly_diagnostics.py) · [PDF](docs/figures/hourly_accuracy.pdf)
 
@@ -87,11 +87,11 @@ At +3 h, the joint update reduced discharge RMSE by **5.8%**. Most of the improv
 
 The [event rule](gammaconv/hourly/metrics.py) groups wet hours at or above 0.25 mm/h and separates groups more than six hours apart. A storm needs at least 2 mm. Windows start two hours before the storm and extend ten hours past it. Overlapping windows merge. The flow threshold is the training 95th percentile, **4.608 m³/s**. All treatments use the same observed events within each period.
 
-![All 14 test floods aligned at their observed peak times, with the hourly forecast, three-hour forecast blocks and individual third-hour targets](docs/figures/hourly_events.png)
+[![All 14 test floods aligned at their observed peak times, with the hourly forecast, three-hour forecast blocks and individual third-hour targets](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_events.png)](docs/figures/hourly_events.png)
 
 **Figure 9 · All 14 test floods.** Zero on each time axis marks the measured peak. Open circles in **a–n** mark +3 h targets. The orange line joins all three leads. Panel **o** compares event maxima from the complete hourly series on log axes. [Event table](docs/figure_data/hourly_events.csv) · [PDF](docs/figures/hourly_events.pdf)
 
-![Measured, issued and adjusted rainfall, discharge and changes in Gamma parameters through the largest flood on 8 August](docs/figures/hourly_event.png)
+[![Measured, issued and adjusted rainfall, discharge and changes in Gamma parameters through the largest flood on 8 August](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_event.png)](docs/figures/hourly_event.png)
 
 **Figure 10 · The largest flood, E09.** At **12:00 UTC** on 8 August the joint model predicted **123.55 m³/s** for 15:00. The fixed model predicted 112.93 m³/s. The observed peak reached **189.75 m³/s**. The much closer forecast of 186.88 m³/s for 16:00 came from the **15:00 issue**, after observing the peak. [PDF](docs/figures/hourly_event.pdf)
 
@@ -99,7 +99,7 @@ The [event rule](gammaconv/hourly/metrics.py) groups wet hours at or above 0.25 
 
 For a strict +3 h comparison we sample the observed and forecast hydrographs at the same 736 target hours. This can miss a peak between targets. For each flood, the first maximum defines its magnitude and time. Positive timing errors indicate a late forecast.
 
-![Signed peak errors, paired change in absolute peak error and timing errors for the 14 floods sampled only at three-hour targets](docs/figures/hourly_peak_errors.png)
+[![Signed peak errors, paired change in absolute peak error and timing errors for the 14 floods sampled only at three-hour targets](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_peak_errors.png)](docs/figures/hourly_peak_errors.png)
 
 **Figure 11 · Paired errors at +3 h.** Joint updating reduced absolute peak error in six floods and increased it in eight. E03 accounted for the timing improvement, moving from three hours late to on time. In E07, the sampled peak was only 9.43 m³/s and the error grew by 64.4 percentage points. [Event records](docs/figure_data/hourly_events.csv) · [PDF](docs/figures/hourly_peak_errors.pdf)
 
@@ -114,13 +114,13 @@ For a strict +3 h comparison we sample the observed and forecast hydrographs at 
 
 The α–β update alone had the lowest peak magnitude error among the network treatments. Persistence repeats the latest measured discharge. Its sampled maxima matched the observed magnitudes here while arriving three hours late. Peak mean absolute percentage error (MAPE) therefore needs to be read alongside peak-time mean absolute error (MAE).
 
-![Efficiency, percentage peak error and timing error for two forecast schedules with the six control treatments](docs/figures/hourly_skill.png)
+[![Efficiency, percentage peak error and timing error for two forecast schedules with the six control treatments](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_skill.png)](docs/figures/hourly_skill.png)
 
 **Figure 12 · All leads combined.** The three-hour series had peak MAPE of 14.80% with fixed parameters and 16.68% with joint updating. Peak-time MAE was 0.93 h for both. Evaluating discharge **at the observed peak hour** gave a different result, with error falling from 39.95% to 36.50%. [All scores](docs/figure_data/hourly_scores.csv) · [PDF](docs/figures/hourly_skill.pdf)
 
 ### Rainfall uncertainty
 
-![Empirical rainfall error distribution, cumulative measured and forecast depth, and paired peak changes across the combined hourly series](docs/figures/hourly_uncertainty.png)
+[![Empirical rainfall error distribution, cumulative measured and forecast depth, and paired peak changes across the combined hourly series](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_uncertainty.png)](docs/figures/hourly_uncertainty.png)
 
 **Figure 13 · Rainfall and peak errors.** The blend reduced hourly rainfall RMSE from 1.704 to 1.313 mm for three-hour blocks. Cumulative depth remained low at 430.8 mm, against 428.0 mm in HRRR and 554.2 mm measured. Panel **c** uses the combined series. Figure 11 isolates +3 h. [Rainfall statistics](docs/figure_data/hourly_rain_errors.csv) · [PDF](docs/figures/hourly_uncertainty.pdf)
 
@@ -134,11 +134,11 @@ The α–β update alone had the lowest peak magnitude error among the network t
 
 The daily models use the preceding **30 days of observed rainfall and flow** to predict next-day discharge. The Gamma convolution describes a delayed rainfall response. A rainfall encoder and an LSTM provide additional information about rainfall and catchment memory.
 
-![Daily network diagram with rainfall response, rainfall features, flow memory and next-day discharge](docs/figures/architecture.png)
+[![Daily network diagram with rainfall response, rainfall features, flow memory and next-day discharge](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/architecture.png)](docs/figures/architecture.png)
 
 **Figure 14 · Daily GammaConv-Net.** The three pathways meet in a prediction network that learns their relationship with measured discharge. The model learns the Gamma parameters alongside the neural weights. Adapted from manuscript Figure 1. [Method](docs/method.md) · [PDF](docs/figures/architecture.pdf)
 
-![Three daily architectures divide rainfall into one aggregate, two fast and slow, or three response pathways](docs/figures/kernel_variants.png)
+[![Three daily architectures divide rainfall into one aggregate, two fast and slow, or three response pathways](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/kernel_variants.png)](docs/figures/kernel_variants.png)
 
 **Figure 15 · Response components.** A single kernel describes the combined response. In the multi-kernel models, recent and antecedent rainfall determine how much input enters each pathway. The schematic curves illustrate the structures in manuscript Figure 2. [PDF](docs/figures/kernel_variants.pdf)
 
@@ -152,7 +152,7 @@ The daily models use the preceding **30 days of observed rainfall and flow** to 
 
 The [original study](docs/paper.md) compares all three variants against the Xin'anjiang model (XAJ) and a multilayer perceptron (MLP). The two figures below use the author's manuscript tables.
 
-![Published NSE, RMSE and MAE for five models at six training fractions](docs/figures/paper_performance.png)
+[![Published NSE, RMSE and MAE for five models at six training fractions](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/paper_performance.png)](docs/figures/paper_performance.png)
 
 **Figure 16 · Performance across training fractions.** At 5%, the dual- and triple-kernel variants tied at NSE 0.86. Both reached 0.91 at the 50% and 75% fractions. [Table 1 data](docs/figure_data/paper_metrics.csv) · [PDF](docs/figures/paper_performance.pdf)
 
@@ -164,7 +164,7 @@ The [original study](docs/paper.md) compares all three variants against the Xin'
 | Xin'anjiang | 0.67 | 870.7 | 645.7 |
 | MLP | 0.73 | 805.7 | 439.0 |
 
-![Reported mean response times for the single, dual and triple kernels as training fraction changes](docs/figures/paper_response_times.png)
+[![Reported mean response times for the single, dual and triple kernels as training fraction changes](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/paper_response_times.png)](docs/figures/paper_response_times.png)
 
 **Figure 17 · Fast and slow responses.** The continuous Gamma mean is α/β, with β expressed as a rate. At 5%, the paper reports mean response times of **0.27 and 6.32 days** for the dual model and **0.21, 1.20 and 8.67 days** for the triple model. [Table 2 data](docs/figure_data/paper_response_times.csv) · [PDF](docs/figures/paper_response_times.pdf)
 
@@ -172,11 +172,11 @@ The [original study](docs/paper.md) compares all three variants against the Xin'
 
 The following results come from [release v0.1.0](https://github.com/shawny1b0609/gammaConv-net/releases/tag/v0.1.0), trained on de-identified series A. The [daily data](data/README.md) retain the measured values and their order, with anonymous day indices. These validation scores describe the released checkpoints separately from the paper's tables.
 
-![Selected contiguous training blocks in a 3286-day prefix followed by held-out validation days](docs/figures/sampling.png)
+[![Selected contiguous training blocks in a 3286-day prefix followed by held-out validation days](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/sampling.png)](docs/figures/sampling.png)
 
 **Figure 18 · How the daily sample is selected.** At 5%, the algorithm selected days 2,272–2,435. These 164 consecutive days provide **134 training windows**. Block selection and scaling use the full 3,286-day training prefix. [Sample boundaries](docs/figure_data/sampling.csv) · [PDF](docs/figures/sampling.pdf)
 
-![Validation hydrographs for the three daily variants with a detailed view around the largest observed discharge](docs/figures/validation_models.png)
+[![Validation hydrographs for the three daily variants with a detailed view around the largest observed discharge](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/validation_models.png)](docs/figures/validation_models.png)
 
 **Figure 19 · Validation on 702 next-day targets.** The right panels show the same 31-day window around day 3,369, when flow reached 11,400 m³/s. The dual-kernel model had the highest validation NSE and the triple-kernel model had the lowest mean absolute error. [Daily predictions](docs/figure_data/example_predictions.csv) · [PDF](docs/figures/validation_models.pdf)
 
@@ -190,11 +190,11 @@ All three examples used seed 42 and a 150-epoch limit. The validation period als
 
 ### Learned rainfall responses
 
-![Fitted daily response weights at lags zero to 29 days in all three released models](docs/figures/model_kernels.png)
+[![Fitted daily response weights at lags zero to 29 days in all three released models](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/model_kernels.png)](docs/figures/model_kernels.png)
 
 **Figure 20 · Fitted kernels.** Each curve sums to one over 30 daily lags. The multi-kernel models combine a response concentrated at the first lag with a slower response spread over several days. [Kernel weights](docs/figure_data/example_kernels.csv) · [PDF](docs/figures/model_kernels.pdf)
 
-![Heatmaps of rainfall allocation among the fast, intermediate and slow pathways as recent rainfall changes](docs/figures/model_allocation.png)
+[![Heatmaps of rainfall allocation among the fast, intermediate and slow pathways as recent rainfall changes](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/model_allocation.png)](docs/figures/model_allocation.png)
 
 **Figure 21 · Rainfall allocation.** Read across for a change in the latest rainfall and upward for a change in the seven-day mean. Darker cells indicate a larger share of the rainfall input. White regions mark infeasible combinations. The model learns these components from total discharge. [Allocation grid](docs/figure_data/example_allocation.csv) · [PDF](docs/figures/model_allocation.pdf)
 
@@ -240,7 +240,7 @@ Use `--epochs 3` for a quick check. For the full six-fraction preset run `python
 python examples/make_figures.py --all
 ```
 
-This reads the [archived figure data](docs/figure_data/README.md) and writes the [figure collection](docs/figures/README.md) in 300 dpi PNG, editable SVG and PDF. The scripts run without retraining. [Continuous integration](https://github.com/shawny1b0609/gammaConv-net/actions/workflows/tests.yml) checks the code on Python 3.11 and 3.12.
+This reads the [archived figure data](docs/figure_data/README.md) and writes the [figure collection](docs/figures/README.md) in 300 dpi PNG, editable SVG and PDF, plus compact previews. Select any preview to open the full-size PNG. The scripts run without retraining. [Continuous integration](https://github.com/shawny1b0609/gammaConv-net/actions/workflows/tests.yml) checks the code on Python 3.11 and 3.12.
 
 ## Citation and permissions
 

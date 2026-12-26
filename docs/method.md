@@ -24,7 +24,7 @@ The common density prefactor cancels under normalization. Parameters are clamped
 
 The density and code use `exp(-βt)`, making β the **rate** parameter. The manuscript labels it a scale parameter. The continuous Gamma mean is `α/β`; the finite discrete mean lag is `sum(j * g_j)`. Discretization can produce substantial differences, especially for α below one, when the lag-zero term dominates.
 
-![Fitted discrete Gamma responses](figures/kernels.png)
+[![Fitted discrete Gamma responses](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/kernels.png)](figures/kernels.png)
 
 Fitted weights from the saved dual-model example, including lag zero. The [three-model comparison](figures/model_kernels.png) shows all variants.
 
@@ -34,7 +34,7 @@ The dual model has fast and slow kernels; the triple model adds an intermediate 
 
 Base and intensity weights are normalized with softmax. Sigmoid factors, together with the original conditional branches, adjust the allocation according to rainfall intensity and antecedent rainfall. The adjusted values are clipped to `[0.05, 0.9]` and renormalized. All kernels use the allocated rainfall, and their responses are summed. The dual model also passes its allocation weights to the feature-fusion network.
 
-![Rainfall allocation in the fitted dual-kernel example](figures/allocation.png)
+[![Rainfall allocation in the fitted dual-kernel example](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/allocation.png)](figures/allocation.png)
 
 Blank regions are infeasible combinations when each normalized rainfall input lies in `[0, 1]`. The component labels express the intended hydrological interpretation; supervision uses observed total flow.
 

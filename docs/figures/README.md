@@ -2,11 +2,13 @@
 
 [Project overview](../../README.md) · [Source tables](../figure_data/README.md) · [Data attribution](../../data/hourly/SOURCES.md)
 
-From the repository root, `python examples/make_figures.py --all` redraws the 21 figures in the [project README](../../README.md) from the archived data. PNG previews are rendered at 300 dpi. PDF files embed fonts and SVG files preserve editable text.
+Select a preview to open its 300 dpi PNG. PDF files embed fonts and SVG files preserve editable text. For offline use, [download the project ZIP](https://github.com/shawny1b0609/gammaConv-net/archive/refs/heads/main.zip) and open the files under `docs/figures/`.
+
+From the repository root, `python examples/make_figures.py --all` redraws the 21 figures in the [project README](../../README.md) and the smaller images in [preview/](preview/). Online previews use jsDelivr with a pinned Git revision. When publishing updated figures, commit the images first, then change the revision in the corresponding Markdown image URLs to that commit.
 
 ## Across time scales
 
-![Daily and hourly study overview](overview.png)
+[![Daily and hourly study overview](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/overview.png)](overview.png)
 
 [PNG](overview.png) · [SVG](overview.svg) · [PDF](overview.pdf) · [Interpretation](../../README.md)
 

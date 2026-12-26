@@ -4,7 +4,7 @@
 
 [archdale.csv](archdale.csv) contains 5,832 consecutive hourly records for Little Sugar Creek at Archdale Drive, Charlotte, North Carolina. The [USGS stream gauge 02146507](https://waterdata.usgs.gov/monitoring-location/USGS-02146507/) has a reported drainage area of 42.6 mi² (about 110.3 km²). This public case study is separate from the de-identified daily examples.
 
-![Location of stream and rain gauges and their matched forecast cells](../../docs/figures/hourly_sites.png)
+[![Location of stream and rain gauges and their matched forecast cells](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_sites.png)](../../docs/figures/hourly_sites.png)
 
 ## How to read a row
 

@@ -4,11 +4,11 @@
 
 ## Model structure
 
-![GammaConv-Net architecture: rainfall response, rainfall features, flow memory, and next-day prediction](figures/architecture.png)
+[![GammaConv-Net architecture: rainfall response, rainfall features, flow memory, and next-day prediction](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/architecture.png)](figures/architecture.png)
 
 *Architecture adapted from manuscript Figure 1. The daily models use 30 observed days to predict the next day.*
 
-![Single-, dual-, and triple-kernel rainfall-response structures](figures/kernel_variants.png)
+[![Single-, dual-, and triple-kernel rainfall-response structures](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/kernel_variants.png)](figures/kernel_variants.png)
 
 *Kernel structures adapted from manuscript Figure 2. Fast, intermediate, and slow denote learned response components.*
 
@@ -22,11 +22,11 @@
 
 ## Paper results
 
-![NSE, RMSE, and MAE for five models across six training fractions](figures/paper_performance.png)
+[![NSE, RMSE, and MAE for five models across six training fractions](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/paper_performance.png)](figures/paper_performance.png)
 
 *Manuscript Table 1. At the 5% training fraction, the dual- and triple-kernel models achieve NSE 0.86. Xin'anjiang (XAJ) and MLP achieve 0.67 and 0.73.*
 
-![Mean Gamma response times across training fractions](figures/paper_response_times.png)
+[![Mean Gamma response times across training fractions](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/paper_response_times.png)](figures/paper_response_times.png)
 
 *Manuscript Table 2. The continuous Gamma mean, α/β, summarizes each component's response time scale.*
 
@@ -51,19 +51,19 @@ The following figures use de-identified series A and the 150-epoch examples supp
 python -m gammaconv.experiment --fractions 0.05 --epochs 150 --out runs/example
 ```
 
-![Chronological split and contiguous training blocks on anonymous series A](figures/sampling.png)
+[![Chronological split and contiguous training blocks on anonymous series A](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/sampling.png)](figures/sampling.png)
 
 *Sampling across six fractions. The 5% example uses 164 consecutive days, yielding 134 training windows. Block selection and scaling use the complete training prefix.*
 
-![Observed and predicted hydrographs for all three models, with a peak-event detail](figures/validation_models.png)
+[![Observed and predicted hydrographs for all three models, with a peak-event detail](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/validation_models.png)](figures/validation_models.png)
 
 *Validation hydrographs and a 31-day view around the largest observed peak.*
 
-![Learned discrete Gamma kernels for the three example models](figures/model_kernels.png)
+[![Learned discrete Gamma kernels for the three example models](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/model_kernels.png)](figures/model_kernels.png)
 
 *Fitted daily response weights, including the lag-zero response.*
 
-![Dual- and triple-kernel allocation weights as rainfall conditions vary](figures/model_allocation.png)
+[![Dual- and triple-kernel allocation weights as rainfall conditions vary](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/model_allocation.png)](figures/model_allocation.png)
 
 *Component allocation as a function of the latest rainfall and its seven-day mean.*
 
