@@ -252,6 +252,9 @@ if __name__ == "__main__":
             "hourly_leads",
             "hourly_uncertainty",
             "hourly_map",
+            "hourly_record",
+            "hourly_diagnostics",
+            "hourly_peak_errors",
         ]:
             runpy.run_path(
                 str(Path(__file__).with_name(f"make_{script}.py")), run_name="__main__"

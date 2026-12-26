@@ -2,7 +2,7 @@
 
 [Project overview](../../README.md) · [Source tables](../figure_data/README.md) · [Data attribution](../../data/hourly/SOURCES.md)
 
-From the repository root, `python examples/make_figures.py --all` redraws the overview and both studies from the archived data. PNG previews are rendered at 300 dpi. PDF files embed fonts and SVG files preserve editable text.
+From the repository root, `python examples/make_figures.py --all` redraws the 21 figures in the [project README](../../README.md) from the archived data. PNG previews are rendered at 300 dpi. PDF files embed fonts and SVG files preserve editable text.
 
 ## Across time scales
 
@@ -14,14 +14,18 @@ From the repository root, `python examples/make_figures.py --all` redraws the ov
 
 | Figure | PNG | SVG | PDF |
 | --- | --- | --- | --- |
-| Model and ensemble update | [View](hourly_architecture.png) | [Vector](hourly_architecture.svg) | [Download](hourly_architecture.pdf) |
 | Gauge and forecast locations | [View](hourly_sites.png) | [Vector](hourly_sites.svg) | [Download](hourly_sites.pdf) |
+| Complete record and period boundaries | [View](hourly_record.png) | [Vector](hourly_record.svg) | [Download](hourly_record.pdf) |
+| Model and ensemble update | [View](hourly_architecture.png) | [Vector](hourly_architecture.svg) | [Download](hourly_architecture.pdf) |
 | Issue and observation sequence | [View](hourly_protocol.png) | [Vector](hourly_protocol.svg) | [Download](hourly_protocol.pdf) |
+| Response times, α and β, and routing weights | [View](hourly_routing.png) | [Vector](hourly_routing.svg) | [Download](hourly_routing.pdf) |
 | Hydrograph and final leads | [View](hourly_leads.png) | [Vector](hourly_leads.svg) | [Download](hourly_leads.pdf) |
+| Forecast and observed flow at each lead | [View](hourly_accuracy.png) | [Vector](hourly_accuracy.svg) | [Download](hourly_accuracy.pdf) |
 | All 14 floods | [View](hourly_events.png) | [Vector](hourly_events.svg) | [Download](hourly_events.pdf) |
 | Largest flood and routing changes | [View](hourly_event.png) | [Vector](hourly_event.svg) | [Download](hourly_event.pdf) |
-| Rainfall uncertainty and paired changes | [View](hourly_uncertainty.png) | [Vector](hourly_uncertainty.svg) | [Download](hourly_uncertainty.pdf) |
+| Peak magnitude and timing at +3 h | [View](hourly_peak_errors.png) | [Vector](hourly_peak_errors.svg) | [Download](hourly_peak_errors.pdf) |
 | Ablation and persistence | [View](hourly_skill.png) | [Vector](hourly_skill.svg) | [Download](hourly_skill.pdf) |
+| Rainfall uncertainty and paired changes | [View](hourly_uncertainty.png) | [Vector](hourly_uncertainty.svg) | [Download](hourly_uncertainty.pdf) |
 
 See the [hourly experiment](../hourly.md) for figure captions, data splits, event rules and the distinction between block and final-lead skill.
 

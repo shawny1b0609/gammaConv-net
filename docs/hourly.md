@@ -2,6 +2,8 @@
 
 [Project](../README.md) · [Daily models](daily.md) · [Data and attribution](../data/hourly/SOURCES.md) · [Source code](../gammaconv/hourly/) · [Figures](figures/README.md) · [Reproduce](#reproduce-the-experiment)
 
+**Additional analyses in the project overview** · [Complete hourly record](../README.md#observations-and-forecasts) · [Changes in routing](../README.md#rainfall-assimilation) · [Forecast errors by lead](../README.md#forecast-accuracy-by-lead) · [Paired +3 h peaks](../README.md#peak-magnitude-and-timing)
+
 **Does rainfall feedback improve a three-hour forecast?** At Little Sugar Creek, updating rainfall and routing reduced discharge RMSE at +3 h from **8.71 to 8.21 m³/s**. Peak timing improved by 0.21 h on average, while errors in sampled peak magnitudes increased by 4.28 percentage points. The distinction matters for flood warnings. This study extends the daily GammaConv-Net model to hourly forecasting.
 
 ![Measured flows and forecasts over the full quarter, with a separate comparison at the last lead](figures/hourly_leads.png)
