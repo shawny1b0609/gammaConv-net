@@ -128,6 +128,27 @@ The initial Gamma mean of three hours and shape of four were chosen in validatio
 
 </details>
 
+### Paired uncertainty in peak scores
+
+The [summary table](../README.md#uncertainty-in-flood-scores) uses the same event IDs for both models. The code below reproduces the mean changes and the 2.5th and 97.5th percentiles from the published [event table](figure_data/hourly_events.csv). Empty prefixes refer to the combined three-lead series. The `endpoint_` prefix restricts both hydrographs to +3 h. Each resample draws whole floods, keeping the two forecasts for a given flood together.
+
+```python
+import numpy as np
+import pandas as pd
+
+events = pd.read_csv("docs/figure_data/hourly_events.csv").query("horizon == 3")
+for prefix in ("endpoint_", ""):
+    for metric in ("peak_error_pct", "time_error_h"):
+        field = prefix + metric
+        errors = events.pivot(index="event", columns="model", values=field).abs()
+        delta = (errors["joint"] - errors["fixed"]).to_numpy()
+        draws = np.random.default_rng(42).choice(delta, size=(10_000, len(delta)))
+        bounds = np.quantile(draws.mean(axis=1), [0.025, 0.975])
+        print(field, round(delta.mean(), 2), bounds.round(2))
+```
+
+The intervals describe the sensitivity of mean errors to the observed event mix. Storms in one season can share weather patterns, so this calculation alone cannot establish transfer to a different season, gauge or basin.
+
 ## Reproduce the experiment
 
 After [installation](../README.md#reproduce-the-experiments), run these commands from the repository root.

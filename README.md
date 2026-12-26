@@ -2,7 +2,11 @@
 
 **Rainfall–runoff modeling from daily records to hourly flood forecasts**
 
-[Hourly forecasts](#hourly-floods) · [All 14 floods](#individual-floods) · [Daily models](#daily-models) · [Paper results](#paper-results) · [Reproduce](#reproduce-the-experiments) · [Figure files](docs/figures/README.md) · [Download ZIP](https://github.com/shawny1b0609/gammaConv-net/archive/refs/heads/main.zip)
+**Daily** · [Model principles](#model-structure) · [Paper results](#paper-results) · [Validation hydrographs](#daily-validation-example) · [Learned kernels](#learned-rainfall-responses)
+
+**Hourly** · [Model principles](#hourly-model-and-training) · [Data assimilation](#rainfall-assimilation) · [Forecast results](#forecast-accuracy-by-lead) · [14 floods](#individual-floods) · [Uncertainty quantification](#rainfall-uncertainty)
+
+**Resources** · [Data and sources](data/README.md) · [Reproduce](#reproduce-the-experiments) · [Figure files](docs/figures/README.md) · [Download ZIP](https://github.com/shawny1b0609/gammaConv-net/archive/refs/heads/main.zip)
 
 GammaConv-Net learns how a catchment responds to rainfall. A Gamma kernel distributes the response over time, while a neural network combines rainfall features with the recent discharge history. The [published study](https://doi.org/10.14042/j.cnki.32.1309.2026.04.002) asks how well the model works with short daily records. The [hourly extension](docs/hourly.md) asks how new rainfall observations change the next flood forecast.
 
@@ -42,9 +46,13 @@ The [daily](docs/daily.md) and [hourly](docs/hourly.md) studies have separate tr
 
 The [data guide](data/hourly/README.md) documents ten hours with partial flow sampling and eleven hours with only three complete rain gauges. All validation and test hours have matched archived forecasts. The archive supplies hourly accumulation, so the experiment can measure actual forecast discrepancies without adding random noise to gauge rainfall.
 
-### Rainfall assimilation
+### Hourly model and training
 
 At each issue, the model reads **30 observed rain–flow pairs**. The flow encoder follows the recent rise or recession. Rainfall features and a single Gamma kernel describe the input and its delayed response. The network predicts one hourly flow or three hourly flows together.
+
+The hourly kernel samples the Gamma density at the midpoint of each of 30 one-hour intervals. At each lead, the model routes rainfall only through that target hour. A separate neural pathway can use the entire weather forecast available at the issue time. The model predicts changes relative to the latest measured flow.
+
+The [training loss](gammaconv/hourly/fit.py) combines hourly discharge errors with an event term. That term weights **peak height and peak timing at 45% each**, with 10% for hydrograph shape. Both networks train with measured rainfall. Validation uses archived weather forecasts to select the epoch. The trained weights stay fixed during replay.
 
 [![Worked forecast at 12 UTC on 8 August showing the flow encoder, rainfall pathway, Gamma routing and ensemble update](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_architecture.png)](docs/figures/hourly_architecture.png)
 
@@ -54,10 +62,22 @@ At each issue, the model reads **30 observed rain–flow pairs**. The flow encod
 
 **Figure 5 · What the model knows at issue time.** The one-hour run advances hourly. The three-hour run advances by three hours. New observations enter the next 30-hour history. Each issued forecast remains unchanged. [Replay code](gammaconv/hourly/experiment.py) · [PDF](docs/figures/hourly_protocol.pdf)
 
-The two updates have different roles.
+### Rainfall assimilation
 
-- **Rainfall input.** A blend combines the latest gauge depth and the capped weather forecast. The gauge weight follows the training rainfall autocorrelation, decreasing from 0.486 at +1 h to 0.115 at +3 h.
-- **Routing response.** A 64-member ensemble square-root filter updates the log offsets of Gamma shape α and rate β. It compares routed measured and forecast rainfall from the last completed block. The 488 validation blocks supply the three-lead error covariance. Discharge is part of the observed history.
+Only a completed block can inform the next update. For example, at 12:00 UTC the model has all three measurements for the 09:00 issue. It uses those measurements in two ways.
+
+- **Rainfall input.** Blend the latest measured hourly depth with each future forecast. The gauge weights at +1, +2 and +3 h are 0.486, 0.237 and 0.115, obtained from successive powers of the training lag-one correlation. The forecast component is capped at the training maximum of 11.2395 mm.
+- **Routing response.** A 64-member ensemble square-root filter updates the log offsets of Gamma shape α and rate β. The reference kernel routes measured rain, while each member routes the original forecast over the same completed hours. Both paths start with the same observed history. The update uses their difference and the covariance below. Measured discharge enters the next history window.
+
+For each of the **488 validation issues**, subtract the three archived forecast depths from the corresponding gauge depths. The sample covariance of these three-component errors is **C** in mm². The diagonal measures error variance at each lead. The other entries measure how errors vary together across leads.
+
+| C (mm²) | +1 h | +2 h | +3 h |
+| --- | ---: | ---: | ---: |
+| +1 h | 5.122 | 0.308 | 0.417 |
+| +2 h | 0.308 | 0.312 | 0.190 |
+| +3 h | 0.417 | 0.190 | 2.626 |
+
+The filter propagates this covariance through the trained routing matrix G and uses **R = G C Gᵀ + (0.05 mm)² I** to account for correlated errors. When the sum of measured and forecast rainfall in the completed block is at most 0.2 mm, the ensemble evolves without an observation update. [Filter equations](docs/hourly.md#two-updates-with-different-roles) · [Fitted covariance](docs/figure_data/hourly_run.json) · [Ensemble square-root method](https://journals.ametsoc.org/view/journals/mwre/130/7/1520-0493_2002_130_1913_edawpo_2.0.co_2.xml)
 
 [![Time series of the Gamma mean response, the 106 updated pairs of alpha and beta, and their shortest and longest response kernels](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_routing.png)](docs/figures/hourly_routing.png)
 
@@ -120,11 +140,34 @@ The α–β update alone had the lowest peak magnitude error among the network t
 
 ### Rainfall uncertainty
 
+**How large are the forecast errors?** Each lead has 736 test hours. The table compares the archived HRRR depth with the observation blend. The 95th percentile refers to absolute hourly rainfall error across all targets. Wet-hour MAE uses the same hours in both treatments, selected when either the gauge mean or raw HRRR reached 0.25 mm.
+
+| Lead | Wet hours | RMSE (mm) raw → blend | 95th percentile (mm) raw → blend | Wet-hour MAE (mm) raw → blend |
+| --- | ---: | ---: | ---: | ---: |
+| +1 h | 67 | 1.704 → 1.198 | 0.905 → 0.885 | 3.179 → 2.379 |
+| +2 h | 67 | 1.613 → 1.152 | 0.757 → 1.115 | 2.986 → 2.534 |
+| +3 h | 66 | 1.789 → 1.552 | 0.911 → 1.196 | 3.441 → 3.174 |
+
+The blend lowered RMSE at every lead, while the 95th percentile increased at +2 and +3 h. At +3 h the number of correctly detected wet hours rose from 23 to 27 and false alarms rose from 15 to 20. These errors include differences between the spatial coverage of gauges and forecast cells.
+
 [![Empirical rainfall error distribution, cumulative measured and forecast depth, and paired peak changes across the combined hourly series](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/hourly_uncertainty.png)](docs/figures/hourly_uncertainty.png)
 
 **Figure 13 · Rainfall and peak errors.** The blend reduced hourly rainfall RMSE from 1.704 to 1.313 mm for three-hour blocks. Cumulative depth remained low at 430.8 mm, against 428.0 mm in HRRR and 554.2 mm measured. Panel **c** uses the combined series. Figure 11 isolates +3 h. [Rainfall statistics](docs/figure_data/hourly_rain_errors.csv) · [PDF](docs/figures/hourly_uncertainty.pdf)
 
-**Scope of the evidence.** The three-hour model achieved +3 h NSE of 0.7446–0.7449 across [three seeds](docs/figure_data/hourly_seeds.csv). The [paired 14-event interval](docs/figure_data/hourly_paired.csv) for the change in combined peak MAPE spans −1.62 to +6.05 percentage points. The rainfall blend was revised after an initial replay and evaluated again on the same season. This is an exploratory single-catchment result. Gauge readings are assumed available at hour end. [Study design and limitations](docs/hourly.md) · [Archive timestamps](data/hourly/README.md#archived-rainfall-forecasts)
+### Uncertainty in flood scores
+
+How sensitive is the result to which floods occurred? We resampled the 14 paired events 10,000 times with replacement. Each difference is **joint minus fixed**. Negative values indicate a reduction in absolute error.
+
+| Peak metric | Change in mean error | 95% paired bootstrap interval |
+| --- | ---: | ---: |
+| Magnitude, +3 h only | +4.28 percentage points | −4.78 to +15.89 |
+| Timing, +3 h only | −0.21 h | −0.64 to 0.00 h |
+| Magnitude, all leads combined | +1.88 percentage points | −1.62 to +6.05 |
+| Timing, all leads combined | 0.00 h | −0.21 to +0.21 h |
+
+The intervals include zero, so these 14 floods provide limited evidence for a consistent peak improvement. They describe uncertainty in the **mean score change**. The replay produces point forecasts of discharge. The 64 ensemble members serve the routing update and do not provide calibrated prediction intervals for individual flows. [Reproduce the intervals](docs/hourly.md#paired-uncertainty-in-peak-scores) · [Combined results](docs/figure_data/hourly_paired.csv)
+
+**Scope of the evidence.** The three-hour model achieved +3 h NSE of 0.7446–0.7449 across [three seeds](docs/figure_data/hourly_seeds.csv). The rainfall blend was revised after an initial replay and evaluated again on the same season. This is an exploratory single-catchment result. Gauge readings are assumed available at hour end. [Study design and limitations](docs/hourly.md) · [Archive timestamps](data/hourly/README.md#archived-rainfall-forecasts)
 
 ## Daily models
 
@@ -133,6 +176,8 @@ The α–β update alone had the lowest peak magnitude error among the network t
 ### Model structure
 
 The daily models use the preceding **30 days of observed rainfall and flow** to predict next-day discharge. The Gamma convolution describes a delayed rainfall response. A rainfall encoder and an LSTM provide additional information about rainfall and catchment memory.
+
+Each kernel assigns a weight to rainfall at lags 0–29 days. The **shape α** and **rate β** determine how much weight falls at short and long lags. The implementation normalizes these weights over the 30-day window. For multiple kernels, the latest rain and the seven-day mean determine each component's share of the input. The component responses add together before prediction. [Daily kernel equation](docs/method.md#gamma-response)
 
 [![Daily network diagram with rainfall response, rainfall features, flow memory and next-day discharge](https://cdn.jsdelivr.net/gh/shawny1b0609/gammaConv-net@9f79640fe8c5075d0a9955253d16e8b8d41f4e9f/docs/figures/preview/architecture.png)](docs/figures/architecture.png)
 
